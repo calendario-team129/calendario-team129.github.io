@@ -153,7 +153,9 @@ const DATI = {
      codici:'<b>Sciarpa Wren</b> 483693 · 14,20 € invece di 19,99 €',
      nota:'<b>FINO A ESAURIMENTO</b><span>Prezzi dell’Avon Outlet di dicembre (Avon Per Te, pagina 25), validi finché ci sono i prodotti.</span>', regole:'Ordini dal sito consulente con il codice del prodotto.'},
   29: {nome:"Mix di novità e prodotti preferiti", dett:"Bagnoschiuma Pompelmo Rosa e Ambra 1000 ml, Musk Fire EDT 50 ml, Musk Fire Deodorante a Sfera 75 ml, Crema Idratante Oil Control Multipeptide Anew 50 ml, Lip Gloss con Siero ai Peptidi Dewy Pink, Matita Contorno occhi Glimmerstick Diamond Black Ice e Mascara Ultra Volume Blackest Black. Valore 80,93 €. Spedizione inclusa (ordini standard e contrassegno).", prezzo:"35 €", sconto:"OLTRE -55%", codice:"623165", fino:30, orig:"29-originale", img:[]},
-  30: {nome:"Mix di novità e prodotti preferiti", dett:"Ultimo giorno! Bagnoschiuma Pompelmo Rosa e Ambra 1000 ml, Musk Fire EDT 50 ml, Musk Fire Deodorante a Sfera 75 ml, Crema Idratante Oil Control Multipeptide Anew 50 ml, Lip Gloss con Siero ai Peptidi Dewy Pink, Matita Contorno occhi Glimmerstick Diamond Black Ice e Mascara Ultra Volume Blackest Black. Valore 80,93 €. Spedizione inclusa (ordini standard e contrassegno).", prezzo:"35 €", sconto:"OLTRE -55%", codice:"623165", orig:"29-originale", img:[]},
+  30: {nome:"Tinta Labbra Power Stay dall'Avon Outlet", dett:"Colore intenso a lunga tenuta in quattro tonalità, dal rosso acceso al fucsia. Prezzo dell'Avon Outlet, il 45% in meno.", prezzo:"6,60 €", unita:"invece di 11,99 €", sconto:"-45%", orig:"30-originale", img:[], titCodici:"Codici per tonalità", richiamo:29,
+     codici:'<b>Bold Romance</b> 216549<br><b>Stay The Night</b> 216507<br><b>Kiss and Tell</b> 216531<br><b>Forever Love</b> 216564',
+     nota:'<b>VALIDA OGGI, 30 DICEMBRE</b><span>Prezzi dell’Avon Outlet di dicembre (Avon Per Te, pagina 17), fino a esaurimento scorte.</span>', regole:'Ordini dal sito consulente con il codice della tonalità.'},
 };
 // Offerte per le clienti: compaiono in tutti i giorni in cui valgono, come seconda sorpresa
 const CLIENTI = [
@@ -182,7 +184,7 @@ const stato = d => leader ? (d <= 7 ? "aperta" : "chiusa") : anteprima ? "aperta
 g.innerHTML = Array.from({length: ULTIMO - PRIMO + 1}, (_, i) => {
   const d = PRIMO + i, s = stato(d);
   const dopo = s === "chiusa" ? '<span class="dopo">' + (d === oggi + 1 ? "TORNA<br>DOMANI" : "APRE IL<br>" + d + " DIC") + '</span>' : "";
-  return '<button class="c ' + s + '" data-d="' + d + '"' + (s === "valida" ? ' data-fino="VALE FINO AL ' + scad(d) + '"' : '') + ' aria-label="' + d + ' dicembre' + (s === "chiusa" ? ", ancora chiusa" : s === "passata" ? ", offerta finita" : s === "valida" ? ", ancora valida fino al " + scad(d) + " dicembre" : "") + '"><span class="n">' + String(d).padStart(2, "0") + '</span><span class="ico" aria-hidden="true">' + (ICO[d] || '🎁') + '</span>' + dopo + '</button>';
+  return '<button class="c ' + s + '" data-d="' + d + '"' + (s === "valida" ? ' data-fino="' + (scad(d) === oggi ? 'SCADE OGGI' : 'VALE FINO AL ' + scad(d)) + '"' : '') + ' aria-label="' + d + ' dicembre' + (s === "chiusa" ? ", ancora chiusa" : s === "passata" ? ", offerta finita" : s === "valida" ? ", ancora valida fino al " + scad(d) + " dicembre" : "") + '"><span class="n">' + String(d).padStart(2, "0") + '</span><span class="ico" aria-hidden="true">' + (ICO[d] || '🎁') + '</span>' + dopo + '</button>';
 }).join("");
 const nota = document.getElementById("nota");
 nota.textContent = oggi < PRIMO && !anteprima && !leader ? "La prima casella si apre il 5 dicembre. Tieni questa pagina a portata di mano!"
@@ -236,10 +238,11 @@ function copia() {
 function apri(d, btn) {
   const x = DATI[d] && (anteprima || !(DATI[d].fino && oggi > DATI[d].fino)) ? DATI[d] : null, c = CLIENTI.find(o => d === o.dal && (anteprima || oggi <= o.al)), o = ONLINE.find(k => d === k.dal && (!k.esempio || anteprima) && (anteprima || oggi <= k.al));
   const etichetta = (x && c) || (c && o) ? 'DOPPIA SORPRESA: PER TE E PER LE TUE CLIENTI' : x && o ? 'DOPPIA SORPRESA: PER TE E PER LE TUE VENDITE'
-    : c ? 'SORPRESA PER LE TUE CLIENTI' : o ? 'UN REGALO PER FAR CRESCERE LE TUE VENDITE' : x && x.fino ? 'OFFERTA DI PIÙ GIORNI' : 'SOLO PER OGGI';
+    : c ? 'SORPRESA PER LE TUE CLIENTI' : o ? 'UN REGALO PER FAR CRESCERE LE TUE VENDITE' : x && x.richiamo ? 'DOPPIA SORPRESA' : x && x.fino && x.fino === oggi ? 'ANCORA VALIDA: SCADE OGGI' : x && x.fino ? 'OFFERTA DI PIÙ GIORNI' : 'SOLO PER OGGI';
   let h = '<button class="x" id="chiudi" aria-label="Chiudi">×</button><div class="testa"><div class="giorno" id="pt">' + d + ' Dicembre</div><span class="solo">' + etichetta + '</span></div>';
   if (!x && !c && !o) h += '<div class="vuota"><p><b>Casella in preparazione.</b></p><p>Qui arriverà l\'occasione del ' + d + ' dicembre.</p></div>';
   if (x) h += perTe(x, d);
+  if (x && x.richiamo) h += '<div class="divisore">⏰ Scade oggi anche questa: ultimo giorno!</div>' + perTe(DATI[x.richiamo], x.richiamo);
   if (c) h += perClienti(c, d, !!x);
   if (o) h += perOnline(o, !!(x || c));
   pop.innerHTML = h;
