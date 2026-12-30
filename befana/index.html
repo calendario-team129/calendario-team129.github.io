@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Le calzine della Befana · Team 129</title>
+<meta property="og:title" content="Le calzine della Befana 🧦"><meta property="og:description" content="Dal 1° al 7 gennaio, una calzina al giorno da aprire.">
+<meta property="og:image" content="https://calendario-team129.github.io/befana/img/calze.jpg"><meta property="og:url" content="https://calendario-team129.github.io/befana/"><meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#3c0510;color:#fff;font:500 16px/1.5 Montserrat,Arial,sans-serif;text-align:center}
+.prova{background:#111;color:#ffd66b;font-size:13px;padding:8px 12px}header{background:#fff;padding:12px}header img{height:72px}
+h1{font:clamp(50px,12vw,92px)/1.05 'Great Vibes';margin:30px 16px 6px}.sub{margin:0 auto 24px;max-width:560px;padding:0 18px;color:#f6dfe4}
+.g{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1240px;margin:auto;padding:0 12px 34px}
+.c{width:calc(33.33% - 8px);max-width:160px;border:2px solid #7a2436;border-radius:16px;padding:0;overflow:hidden;background:#4d0815;color:#fff;font:inherit;position:relative;cursor:default}
+.c img{width:100%;display:block}.c b{display:block;padding:8px 2px 0;font-size:17px;font-weight:800}.c span{display:block;font-size:12px;padding:0 2px 10px}
+.c.chiusa img{filter:brightness(.5)}.c.passata{opacity:.5}.c.oggi{border-color:#f0c75e;box-shadow:0 0 0 3px #f0c75e;cursor:pointer}.c.oggi span{color:#f0c75e;font-weight:800}
+.v{position:fixed;inset:0;background:#000b;display:none;justify-content:center;padding:14px;overflow:auto}.v.on{display:flex}
+.p{background:#fffaf5;color:#2a0a16;border-radius:20px;max-width:440px;width:100%;margin:auto;padding:26px 22px;position:relative}
+.p h2{font:46px/1.1 'Great Vibes';color:#c4122f;margin:0 0 10px}.p .n{font-size:20px;font-weight:800;margin:0}.p .e{font-size:42px;font-weight:800;color:#e5004c;margin:6px 0 0}.p .k{border:2px dashed #e5004c;border-radius:12px;padding:10px;margin:14px 0}
+.p .o{background:#2a0a16;color:#fff;border-radius:12px;padding:10px;font-weight:600;font-size:14px}.btn{display:block;background:#e5004c;color:#fff;text-decoration:none;font-weight:800;border-radius:30px;padding:14px;margin-top:14px}
+.x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;border-radius:50%;background:#f3dfe4;font-size:22px;cursor:pointer}.foto{max-width:100%;max-height:42vh;border-radius:12px;margin-bottom:12px}
+.gruppo{display:inline-block;margin:0 16px 40px;padding:13px 26px;border:2px solid #f0c75e;border-radius:30px;color:#f0c75e;font-weight:800;text-decoration:none}
+</style></head><body>
+<div class="prova" id="prova" hidden>BOZZA PER LEILA: tutte le calzine si aprono. I prodotti si aggiungono giorno per giorno, dopo la conferma su Telegram.</div>
+<header><img src="img/logo.png" alt="Avon Team 129"></header>
+<h1>Le calzine della Befana</h1><p class="sub">Dal 1° al 7 gennaio, ogni giorno una sorpresa per te. Torna ogni mattina e apri la calzina del giorno: vale solo fino a sera!</p>
+<div class="g" id="g"></div><a class="gruppo" href="https://www.facebook.com/groups/1777072142437004/">Vieni nel gruppo Facebook</a><div class="v" id="v"><div class="p" id="p" role="dialog" aria-modal="true"></div></div>
+<script>
+// Una voce al giorno, SOLO dopo la conferma sul canale Consulenti. Mai i giorni futuri: qui si leggerebbero.
+// Esempio: 1:{nome:"...",prezzo:"... €",codice:"123456",foto:"01-originale.jpg"}
+const CALZE={};
+const TITOLI={1:"Buon anno!",6:"È arrivata la Befana!",7:"L'ultima calzina"};
+const demo=location.hash==="#anteprima-leila",[a,m,d]=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome"}).format(new Date()).split("-").map(Number);
+const oggi=a<2027?0:(a===2027&&m===1?d:99),g=document.getElementById("g"),v=document.getElementById("v"),p=document.getElementById("p");let ult;
+document.getElementById("prova").hidden=!demo;
+for(let i=1;i<8;i++){const s=demo||i===oggi?"oggi":i<oggi?"passata":"chiusa",b=document.createElement("button");b.className="c "+s;b.disabled=s!=="oggi";
+b.innerHTML=`<img src="img/calza-${i}.webp" alt=""><b>${i} gennaio</b><span>${s==="oggi"?"Aprimi!":s==="passata"?"Già volata via":"Ancora chiusa"}</span>`;b.onclick=()=>apri(i,b);g.append(b)}
+function apri(i,b){const x=CALZE[i];ult=b;p.innerHTML='<button class="x" aria-label="Chiudi">×</button>'+`<h2>${TITOLI[i]||"Sorpresa!"}</h2>`+(x?`<img class="foto" src="img/${x.foto}" alt=""><p class="n">${x.nome}</p><p class="e">${x.prezzo}</p><p>spedizione inclusa</p><div class="k">Codice prodotto <b>${x.codice}</b></div><div class="o">VALE SOLO IL ${i===1?"1°":i} GENNAIO</div><a class="btn" href="https://www.avon.it/manager/representative/">Ordina ora</a>`:"<p>La Befana sta ancora riempiendo questa calzina: torna tra poco!</p>");v.classList.add("on");p.querySelector(".x").onclick=chiudi;p.querySelector(".x").focus()}
+function chiudi(){v.classList.remove("on");ult&&ult.focus()}
+v.onclick=e=>{if(e.target===v)chiudi()};addEventListener("keydown",e=>{if(e.key==="Escape")chiudi()});addEventListener("hashchange",()=>location.reload());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome"}).format(new Date())!==[a,m,d].map(n=>String(n).padStart(2,"0")).join("-"))location.reload()});
+</script></body></html>
