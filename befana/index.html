@@ -30,7 +30,7 @@ h1{font:clamp(50px,12vw,92px)/1.05 'Great Vibes';margin:30px 16px 6px}.sub{margi
 <script>
 // Una voce al giorno, SOLO dopo la conferma sul canale Consulenti. Mai i giorni futuri: qui si leggerebbero.
 // Esempio: 1:{nome:"...",prezzo:"... €",codice:"123456",foto:"01-originale.jpg"}
-const CALZE={"1": {"nome": "Set Today per Lei: Eau de Parfum 50 ml + spray da borsetta 10 ml", "prezzo": "14,99 €", "codice": "614834", "foto": "01-originale.jpg"}};
+const CALZE={"1": {"nome": "Set Today per Lei: Eau de Parfum 50 ml + spray da borsetta 10 ml", "prezzo": "14,99 €", "codice": "614834", "foto": "01-originale.jpg"}, "2": {"nome": "Set Anew Vitamina C: crema viso leggera SPF50 50 ml + tonico luminosità 200 ml", "prezzo": "12,99 €", "codice": "602052", "foto": "02-originale.jpg"}};
 const TITOLI={1:"Buon anno!",6:"È arrivata la Befana!",7:"L'ultima calzina"};
 const demo=location.hash==="#anteprima-leila",[a,m,d]=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome"}).format(new Date()).split("-").map(Number);
 const oggi=a<2027?0:(a===2027&&m===1?d:99),g=document.getElementById("g"),v=document.getElementById("v"),p=document.getElementById("p");let ult;
